@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Order Successful{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+
+            <!-- Success Heading -->
+            <h2 class="text-success mb-3">
+                🎉 Order Placed Successfully!
+            </h2>
+
+            <hr>
+
+            <!-- Order Details -->
+            <h4 class="mb-3">Order Details</h4>
+
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+                    <p><strong>Order Date:</strong> {{ order.created_at }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+                    <p>
+                        <strong>Payment Status:</strong> 
+                        <span class="badge bg-success">
+                            {{ order.payment_status }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Items Table -->
+            <h4 class="mb-3">Items Ordered</h4>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>₹{{ item.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.price * item.quantity }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <hr>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="/user/products" class="btn btn-primary">
+                    Continue Shopping
+                </a>
+
+                <a href="/user/my-orders" class="btn btn-outline-secondary">
+                    View My Orders
+                </a>
+
+                <a href="/user/download-invoice/{{ order.order_id }}" 
+                   class="btn btn-success">
+                    Download Invoice (PDF)
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f3f6fb;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .product-card {
+        background: #ffffff;
+        width: 720px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+    }
+
+    .product-image img {
+        width: 190px;
+        height: 190px;
+        object-fit: contain;
+        background: #f8f9fc;
+        padding: 6px;
+        border-radius: 10px;
+    }
+
+    .product-details {
+        flex: 1;
+        margin-left: 5px;
+    }
+
+    .product-details h2 {
+        margin-bottom: 8px;
+        color: #222;
+    }
+
+    .category {
+        display: inline-block;
+        background: #0077ff15;
+        color: #0077ff;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .description {
+        color: #555;
+        margin: 10px 0;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 22px;
+        font-weight: bold;
+        color: #28a745;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        margin-right: 8px;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+        color: white;
+    }
+
+    .cart-btn {
+        background: #ff6a00;
+    }
+
+    .cart-btn:hover {
+        background: #e65c00;
+    }
+
+    .back-btn {
+        background: #6c757d;
+    }
+
+    .back-btn:hover {
+        background: #545b62;
+    }
+
+    /* Toast Notification */
+    .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+        z-index: 1000;
+    }
+
+    .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .product-card {
+            flex-direction: column;
+            text-align: center;
+            width: 95%;
+        }
+    }
+</style>
+
+<div class="wrapper">
+    <div class="product-card">
+
+        <!-- Left Side Image -->
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}">
+        </div>
+
+        <!-- Right Side Details -->
+        <div class="product-details">
+
+            <h2>{{ product.name }}</h2>
+
+            <div class="category">{{ product.category }}</div>
+
+            <p class="description">{{ product.description }}</p>
+
+            <div class="price">₹{{ product.price }}</div>
+
+            <!-- <button onclick="addToCart({{ product.product_id }})"
+                    class="btn cart-btn">
+                🛒 Add to Cart
+            </button> -->
+            <a href="/user/add-to-cart/{{ product.product_id }}" class="btn back-btn">🛒 Add to Cart</a>
+
+
+            <a href="/user/products" class="btn back-btn">
+                ⬅ Back
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Toast Message -->
+<div id="toast" class="toast"></div>
+
+<!-- <script>
+function addToCart(productId) {
+    fetch(`/user/add-to-cart-ajax/${productId}`)
+        .then(response => response.json())
+        .then(data => {
+
+            // Update cart count
+            document.getElementById("cart-count").innerText = data.cart_count;
+
+            // Show toast
+            const toast = document.getElementById("toast");
+            toast.innerText = "Item added to cart ✅";
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
+        })
+        .catch(error => console.error("Error:", error));
+}
+</script> -->
+
+{% endblock %}

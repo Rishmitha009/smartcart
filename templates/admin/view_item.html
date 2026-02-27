@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Product Details</h2>
+
+<br>
+
+<img src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}"
+     width="200"
+     style="object-fit:cover; border-radius:8px;"><br><br>
+
+<p><strong>Name:</strong> {{ product.name }}</p>
+<p><strong>Description:</strong> {{ product.description }}</p>
+<p><strong>Category:</strong> {{ product.category }}</p>
+<p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+<br>
+<a href="/admin/item-list">⬅ Back to Product List</a>
+
+{% endblock %}
