@@ -20,3 +20,6 @@ def generate_pdf(html):
     if not pdf.err:
         return result.getvalue()
     return None
+
+
+  

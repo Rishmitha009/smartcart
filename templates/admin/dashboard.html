@@ -16,7 +16,7 @@
     <!-- Welcome Heading -->
     <h2 class="mb-4 text-center">
         Welcome, {{ session.get('admin_name') }}
-        {% if role == 'superadmin' %}
+        {% if role == 'super_admin' %}
             <span class="badge bg-danger ms-2">SUPER ADMIN</span>
         {% endif %}
     </h2>
@@ -120,6 +120,7 @@
     </div>
 
     <!-- ✅ SUPER ADMIN SECTION -->
+       
     {% if role == 'super_admin' %}
     <hr class="my-5">
 
@@ -139,9 +140,12 @@
             <tbody>
                 {% for admin in admins %}
                 <tr>
-                    <td>{{ admin.admin_id }}</td>
+                    <td>{{ admin['admin_id'] }}</td>
+                    <td>{{ admin['name'] }}</td>
+                    <td>{{ admin['email'] }}</td>
+                    <!-- <td>{{ admin.admin_id }}</td>
                     <td>{{ admin.name }}</td>
-                    <td>{{ admin.email }}</td>
+                    <td>{{ admin.email }}</td> -->
                 </tr>
                 {% endfor %}
             </tbody>
